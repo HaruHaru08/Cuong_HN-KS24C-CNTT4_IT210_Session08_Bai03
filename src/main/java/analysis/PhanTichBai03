@@ -1,0 +1,26 @@
+1. Xác định Input & Output
+Input: withdrawAmount (Kiểu dữ liệu Long để tránh sai số dấu phẩy động
+ của Double/Float trong tài chính).
+
+Output: * true: Nếu số tiền hợp lệ theo logic bội số.
+
+ConstraintViolationException: Nếu vi phạm, trả về kèm message đã định nghĩa.
+
+2. Đề xuất giải pháp
+Chúng ta sẽ kết hợp các Annotation tiêu chuẩn của Jakarta Validation để xử lý
+các ràng buộc cơ bản và tạo một Custom Annotation tên là @MultipleOf để đảm bảo
+tính linh hoạt (có thể dùng cho bội số của 10k, 20k hoặc 50k tùy cấu hình).
+
+3. Pseudocode cho logic Validator
+Plaintext
+FUNCTION isValid(value, context):
+    IF value IS NULL:
+        RETURN TRUE  // Trách nhiệm kiểm tra NULL thuộc về @NotNull
+
+    IF value <= 0:
+        RETURN FALSE // Hoặc để @Min(50000) xử lý, nhưng nên chặn số âm tại đây để an toàn
+
+    IF value MODULO 10000 == 0:
+        RETURN TRUE
+    ELSE:
+        RETURN FALSE
